@@ -1,5 +1,11 @@
 # Release notes
 
+## 国服 13.11 适配
+
+- 默认读取器识别 `++Ares-Core+release-china-13.11`，使用该分支独立的种子初始化、8/32/64 位转换和尾位规则。
+- 核对 13.11 回放控制器的 RPC 编号。`ClientGamePhaseBegin` 从 20 移至 21，`ClientGamePhaseEnded` 从 21 移至 22。现有按回放导出字段名称绑定的逻辑可直接接续，导出 schema 保持为 9。
+- 新增合成转换向量与精确分支测试。默认 CLI 已完整导出一份国服 13.11 VRF。 [验证记录](VALIDATION.md)
+
 ## 国服 13.10 适配
 
 - 在默认转换注册表中加入 `++Ares-Core+release-china-13.10`。

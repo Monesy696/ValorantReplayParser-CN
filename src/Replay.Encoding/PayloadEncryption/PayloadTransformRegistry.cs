@@ -52,6 +52,7 @@ public sealed class PayloadTransformRegistry
         new ValorantSeededTransform13_09(),
         new ValorantSeededTransformChina13_09(),
         new ValorantSeededTransformChina13_10(),
+        new ValorantSeededTransformChina13_11(),
     ]);
 
     public IPayloadTransform GetRequired(string replayVersion)

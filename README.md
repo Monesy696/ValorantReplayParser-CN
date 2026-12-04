@@ -4,15 +4,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)](global.json)
 
-国服无畏契约 **13.10 VRF 通用回放解析器**，提供 C#/.NET 库和命令行工具，可将回放导出为 JSON/NDJSON。
+国服无畏契约 **13.10 / 13.11 VRF 通用回放解析器**，提供 C#/.NET 库和命令行工具，可将回放导出为 JSON/NDJSON。
 
-A C# parser for VALORANT China 13.10 replay files, with a .NET API and JSON/NDJSON export CLI.
+A C# parser for VALORANT China 13.10 and 13.11 replays, with a .NET API and JSON/NDJSON export CLI.
 
-基于 [michel-giehl/ValorantReplayParser](https://github.com/michel-giehl/ValorantReplayParser)，上游基线为 `157f376b26bedc58e996b8bd9d3ea50adeac5aaa`。本仓库维护国服 13.10 转换与相应字段布局适配，保留上游署名及 MIT 许可。
+基于 [michel-giehl/ValorantReplayParser](https://github.com/michel-giehl/ValorantReplayParser)，上游基线为 `157f376b26bedc58e996b8bd9d3ea50adeac5aaa`。本仓库维护国服负载转换与字段绑定，保留上游署名及 MIT 许可。
 
 ## 支持范围
 
-支持国服无畏契约 **13.10** VRF 回放读取、字段解析和 JSON/NDJSON 导出，可通过命令行或 .NET 库接入使用。
+已用真实国服 **13.10** 和 **13.11** VRF 验证回放读取、字段解析和 JSON/NDJSON 导出，可通过命令行或 .NET 库接入使用。样本验证范围和未类型化字段统计见 [VALIDATION.md](VALIDATION.md)。
 
 ## 功能
 
@@ -21,7 +21,7 @@ A C# parser for VALORANT China 13.10 replay files, with a .NET API and JSON/NDJS
 - 按类别、对象路径和字段选择解析内容。
 - 导出版本化 JSON/NDJSON，同时保留解析统计和诊断。
 
-国服 13.10 转换直接注册在默认读取器中。国服 13.09 及上游已有版本的实现继续保留，具体版本由回放文件中的分支标识匹配。
+默认读取器分别注册国服 13.10 和 13.11 的转换，由回放文件中的完整分支标识精确选择。国服 13.09 及上游已有版本的实现继续保留。
 
 ## 环境要求
 
@@ -127,7 +127,7 @@ sealed class ConsoleEventSink : IReplayEventSink
 | `CliReader` | 日志输出与 JSON/NDJSON 导出 |
 | `tests` | 单元测试、固定回归向量和集成测试 |
 
-国服 13.10 转换位于 `src/Replay.Encoding/PayloadEncryption/VersionedTransforms/ValorantSeededTransformChina13_10.cs`。
+国服 13.10 和 13.11 转换分别位于 [China13_10](src/Replay.Encoding/PayloadEncryption/VersionedTransforms/ValorantSeededTransformChina13_10.cs) 与 [China13_11](src/Replay.Encoding/PayloadEncryption/VersionedTransforms/ValorantSeededTransformChina13_11.cs)。
 
 ## 测试
 

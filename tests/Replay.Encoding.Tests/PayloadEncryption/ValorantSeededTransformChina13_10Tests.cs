@@ -73,7 +73,7 @@ public class ValorantSeededTransformChina13_10Tests
     }
 
     [TestCase("++Ares-Core+release-13.10")]
-    [TestCase("++Ares-Core+release-china-13.11")]
+    [TestCase("++Ares-Core+release-china-13.12")]
     [TestCase("++ares-core+release-china-13.10")]
     public void Registry_RejectsUnknownBranch(string branch)
     {
